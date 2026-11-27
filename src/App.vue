@@ -73,7 +73,7 @@ function adicionarAoCarrinho() {
       </div>
     </header>
 
-    <p v-if="aviso" class="aviso" :class="{ erro: erroLeitura }" role="status">{{ aviso }}</p>
+    <output v-if="aviso" class="aviso" :class="{ erro: erroLeitura }">{{ aviso }}</output>
     <div id="formulario-cadastro">
       <ProductForm v-if="mostrarCadastro" :erro="erroCadastro" @cadastrar="cadastrarProduto" @cancelar="alternarCadastro" />
     </div>
@@ -132,7 +132,7 @@ h1 {
 .acoes-cabecalho { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .novo-produto { padding: 12px 18px; border: 1px solid #2456b8; border-radius: 8px; color: #2456b8; background: white; font-weight: 600; cursor: pointer; }
 .novo-produto:hover { background: #edf3ff; }
-.aviso { background: #e8f5ec; border: 1px solid #b8ddc3; color: #24633a; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; overflow-wrap: anywhere; }
+.aviso { display: block; background: #e8f5ec; border: 1px solid #b8ddc3; color: #24633a; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; overflow-wrap: anywhere; }
 .aviso.erro { background: #fff0ef; color: #a12626; border-color: #edc0bd; }
 
 .rotulo {

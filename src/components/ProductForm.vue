@@ -32,8 +32,8 @@ async function escolherFoto(evento) {
   try {
     foto.value = await prepararImagem(arquivo)
     nomeArquivo.value = arquivo.name
-  } catch (erro) {
-    aviso.value = erro.message
+  } catch (error) {
+    aviso.value = error.message
   } finally {
     carregando.value = false
   }

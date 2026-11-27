@@ -12,6 +12,7 @@ const props = defineProps({
 const emit = defineEmits(['adicionar'])
 const base = import.meta.env.BASE_URL
 const chave = `catalogo-imagem-${props.produto.id}`
+const idSeletor = `imagem-produto-${props.produto.id}`
 const imagemPersonalizada = ref('')
 const aviso = ref('')
 const carregando = ref(false)
@@ -51,8 +52,8 @@ async function trocarImagem(evento) {
     } catch {
       aviso.value = 'Não foi possível salvar a foto. Verifique o espaço ou as permissões do navegador.'
     }
-  } catch (erro) {
-    aviso.value = erro.message
+  } catch (error) {
+    aviso.value = error.message
   } finally {
     carregando.value = false
   }
@@ -77,7 +78,9 @@ function restaurarImagem() {
       <p v-if="produto.descricao" class="descricao">{{ produto.descricao }}</p>
       <p class="preco">{{ formatarPreco(produto.preco) }}</p>
       <button type="button" @click="emit('adicionar')">Adicionar ao Carrinho</button>
+      <label :for="idSeletor" hidden>Imagem de {{ produto.nome }}</label>
       <input
+        :id="idSeletor"
         ref="seletor"
         type="file"
         accept="image/jpeg,image/png,image/webp"
@@ -90,7 +93,7 @@ function restaurarImagem() {
       <button v-if="imagemPersonalizada" type="button" class="restaurar" :disabled="carregando" @click="restaurarImagem">
         Restaurar imagem original
       </button>
-      <p v-if="aviso" class="aviso" role="status">{{ aviso }}</p>
+      <output v-if="aviso" class="aviso">{{ aviso }}</output>
     </div>
   </article>
 </template>
@@ -182,6 +185,7 @@ button:disabled {
 }
 
 .aviso {
+  display: block;
   margin-top: 8px;
   color: #a12626;
   font-size: 12px;
