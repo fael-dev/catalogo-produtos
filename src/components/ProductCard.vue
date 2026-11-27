@@ -1,0 +1,189 @@
+<script setup>
+import { ref, computed } from 'vue'
+import { prepararImagem } from '../imagens'
+
+const props = defineProps({
+  produto: {
+    type: Object,
+    required: true
+  }
+})
+
+const emit = defineEmits(['adicionar'])
+const base = import.meta.env.BASE_URL
+const chave = `catalogo-imagem-${props.produto.id}`
+const imagemPersonalizada = ref('')
+const aviso = ref('')
+const carregando = ref(false)
+const seletor = ref(null)
+
+try {
+  imagemPersonalizada.value = localStorage.getItem(chave) || ''
+} catch {
+  aviso.value = 'Não foi possível acessar as imagens salvas neste navegador.'
+}
+
+const imagemAtual = computed(() =>
+  imagemPersonalizada.value || props.produto.imagemPersonalizada || `${base}imagens/${props.produto.imagem}`
+)
+
+function formatarPreco(preco) {
+  return preco.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  })
+}
+
+async function trocarImagem(evento) {
+  const arquivo = evento.target.files?.[0]
+  evento.target.value = ''
+  if (!arquivo) return
+  aviso.value = ''
+
+  carregando.value = true
+
+  try {
+    const dados = await prepararImagem(arquivo)
+
+    try {
+      localStorage.setItem(chave, dados)
+      imagemPersonalizada.value = dados
+    } catch {
+      aviso.value = 'Não foi possível salvar a foto. Verifique o espaço ou as permissões do navegador.'
+    }
+  } catch (erro) {
+    aviso.value = erro.message
+  } finally {
+    carregando.value = false
+  }
+}
+
+function restaurarImagem() {
+  try {
+    localStorage.removeItem(chave)
+    imagemPersonalizada.value = ''
+    aviso.value = ''
+  } catch {
+    aviso.value = 'Não foi possível remover a imagem salva.'
+  }
+}
+</script>
+
+<template>
+  <article class="card">
+    <img :src="imagemAtual" :alt="produto.nome" />
+    <div class="conteudo">
+      <h2>{{ produto.nome }}</h2>
+      <p v-if="produto.descricao" class="descricao">{{ produto.descricao }}</p>
+      <p class="preco">{{ formatarPreco(produto.preco) }}</p>
+      <button type="button" @click="emit('adicionar')">Adicionar ao Carrinho</button>
+      <input
+        ref="seletor"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+        @change="trocarImagem"
+      />
+      <button type="button" class="trocar" :disabled="carregando" @click="seletor.click()">
+        {{ carregando ? 'Carregando...' : 'Escolher minha imagem' }}
+      </button>
+      <button v-if="imagemPersonalizada" type="button" class="restaurar" :disabled="carregando" @click="restaurarImagem">
+        Restaurar imagem original
+      </button>
+      <p v-if="aviso" class="aviso" role="status">{{ aviso }}</p>
+    </div>
+  </article>
+</template>
+
+<style scoped>
+.card {
+  background: white;
+  border: 1px solid #e1e4eb;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px #202a3b0a;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 175px;
+  object-fit: contain;
+  background: #eaf0f7;
+}
+
+.conteudo {
+  padding: 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h2 {
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  color: #202a3b;
+  margin-bottom: 8px;
+}
+
+.descricao { color: #626b7c; font-size: 14px; line-height: 1.6; margin-bottom: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+
+.preco {
+  font-size: 21px;
+  font-weight: 700;
+  color: #2456b8;
+  margin-bottom: 18px;
+}
+
+button {
+  margin-top: auto;
+  width: 100%;
+  border: none;
+  border-radius: 7px;
+  padding: 11px;
+  background: #2456b8;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #194495;
+}
+
+button.trocar {
+  margin-top: 9px;
+  background: white;
+  border: 1px solid #2456b8;
+  color: #2456b8;
+}
+
+button.trocar:hover {
+  background: #edf3ff;
+}
+
+button.restaurar {
+  margin-top: 5px;
+  background: transparent;
+  color: #626b7c;
+  font-size: 12px;
+}
+
+button.restaurar:hover {
+  color: #202a3b;
+  background: #f4f4f9;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.aviso {
+  margin-top: 8px;
+  color: #a12626;
+  font-size: 12px;
+}
+</style>
