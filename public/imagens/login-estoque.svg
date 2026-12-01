@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <defs>
+    <linearGradient id="embalagem" x1="372" y1="258" x2="470" y2="358" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d8e7ff"/><stop offset="1" stop-color="#9abdf6"/>
+    </linearGradient>
+    <linearGradient id="tela" x1="123" y1="201" x2="240" y2="268" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#416fd0"/><stop offset="1" stop-color="#234a9e"/>
+    </linearGradient>
+    <filter id="sombra" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0b225c" flood-opacity=".2"/>
+    </filter>
+  </defs>
+
+  <circle cx="288" cy="212" r="165" fill="#fff" opacity=".04"/>
+  <circle cx="288" cy="212" r="133" stroke="#a5c8ff" stroke-opacity=".14" stroke-dasharray="4 10"/>
+  <ellipse cx="300" cy="377" rx="244" ry="16" fill="#102d73" opacity=".3"/>
+
+  <!-- Prateleiras e embalagens -->
+  <rect x="83" y="101" width="304" height="257" rx="12" fill="#b7d0ff" fill-opacity=".08"/>
+  <path d="M89 103v255M380 103v255" stroke="#a9c8ff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M88 178h292M88 285h292M88 354h292" stroke="#d4e4ff" stroke-width="9" stroke-linecap="round"/>
+  <rect x="109" y="115" width="71" height="58" rx="5" fill="#e5eeff"/>
+  <path d="M138 115h15v24l-7-5-8 5z" fill="#89adeb"/>
+  <path d="M121 157h17" stroke="#8dabe0" stroke-width="3" stroke-linecap="round"/>
+  <rect x="194" y="129" width="54" height="44" rx="5" fill="#8eb2ef"/>
+  <path d="M216 129h12v18l-6-4-6 4z" fill="#e8f0ff"/>
+  <rect x="268" y="107" width="85" height="66" rx="5" fill="#c1d7fa"/>
+  <path d="M303 107h15v24l-7-5-8 5z" fill="#82a7e6"/>
+  <rect x="280" y="148" width="26" height="13" rx="3" fill="#f4f8ff"/>
+
+  <!-- Monitor de produto -->
+  <g filter="url(#sombra)">
+    <rect x="113" y="197" width="128" height="75" rx="8" fill="#edf4ff"/>
+    <rect x="120" y="204" width="114" height="59" rx="4" fill="url(#tela)"/>
+    <path d="m137 245 21-19 19 13 24-22" stroke="#a8d2ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="211" cy="218" r="6" fill="#d8e9ff"/>
+    <path d="M176 272v10m-21 1h42" stroke="#c4d8fc" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Fone de ouvido -->
+  <path d="M279 242v-13a29 29 0 0 1 58 0v13" stroke="#dceaff" stroke-width="10" stroke-linecap="round"/>
+  <rect x="271" y="232" width="17" height="33" rx="7" fill="#a3c5ff"/>
+  <rect x="328" y="232" width="17" height="33" rx="7" fill="#a3c5ff"/>
+  <path d="M336 264q-1 12-22 12" stroke="#c6dcff" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Teclado e pequenos produtos -->
+  <rect x="111" y="309" width="133" height="32" rx="6" fill="#cbdfff"/>
+  <g fill="#6f98dc">
+    <rect x="119" y="316" width="9" height="6" rx="1"/><rect x="132" y="316" width="9" height="6" rx="1"/>
+    <rect x="145" y="316" width="9" height="6" rx="1"/><rect x="158" y="316" width="9" height="6" rx="1"/>
+    <rect x="171" y="316" width="9" height="6" rx="1"/><rect x="184" y="316" width="9" height="6" rx="1"/>
+    <rect x="197" y="316" width="9" height="6" rx="1"/><rect x="210" y="316" width="9" height="6" rx="1"/>
+    <rect x="223" y="316" width="12" height="6" rx="1"/>
+    <rect x="119" y="326" width="15" height="6" rx="1"/><rect x="138" y="326" width="9" height="6" rx="1"/>
+    <rect x="151" y="326" width="48" height="6" rx="1"/><rect x="203" y="326" width="12" height="6" rx="1"/>
+    <rect x="219" y="326" width="16" height="6" rx="1"/>
+  </g>
+  <rect x="263" y="306" width="42" height="43" rx="5" fill="#e2ecff"/>
+  <path d="M279 306h11v15l-5-3-6 3z" fill="#96b6eb"/>
+
+  <!-- Lista de estoque -->
+  <g transform="rotate(8 441 159)" filter="url(#sombra)">
+    <rect x="395" y="86" width="106" height="145" rx="12" fill="#f4f8ff"/>
+    <rect x="425" y="79" width="46" height="17" rx="6" fill="#9abcf3"/>
+    <rect x="411" y="112" width="37" height="6" rx="3" fill="#a2bce8"/>
+    <g stroke="#7d9ed4" stroke-width="3" stroke-linecap="round">
+      <path d="m411 140 4 4 7-9m-11 32 4 4 7-9m-11 32 4 4 7-9"/>
+    </g>
+    <g fill="#c5d8f5">
+      <rect x="431" y="136" width="49" height="5" rx="2.5"/>
+      <rect x="431" y="159" width="38" height="5" rx="2.5"/>
+      <rect x="431" y="182" width="46" height="5" rx="2.5"/>
+    </g>
+    <path d="M411 211h3m5 0h1m5 0h4m6 0h1m5 0h3m5 0h1m5 0h4m6 0h1m5 0h3" stroke="#a3bce6" stroke-width="10"/>
+  </g>
+
+  <!-- Embalagem sobre carrinho de transporte -->
+  <g filter="url(#sombra)">
+    <path d="m374 276 64-29 65 29-65 31z" fill="#e9f2ff"/>
+    <path d="m374 276 64 31v61l-64-31z" fill="url(#embalagem)"/>
+    <path d="m438 307 65-31v61l-65 31z" fill="#7fa6e8"/>
+    <path d="m402 263 65 30v24l-15 7v-24l-65-30z" fill="#b6d0fa"/>
+    <path d="m389 312 28 13m-28-4 17 8" stroke="#f0f6ff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M359 268h-14v99h165" stroke="#d6e5ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="372" cy="377" r="10" fill="#dbe9ff"/><circle cx="372" cy="377" r="4" fill="#6c96dd"/>
+  <circle cx="487" cy="377" r="10" fill="#dbe9ff"/><circle cx="487" cy="377" r="4" fill="#6c96dd"/>
+
+  <!-- Etiqueta de produto -->
+  <g transform="rotate(-12 93 226)" filter="url(#sombra)">
+    <rect x="35" y="209" width="99" height="44" rx="10" fill="#ecf4ff"/>
+    <circle cx="55" cy="231" r="8" fill="#bad3fa"/>
+    <path d="m51 231 3 3 5-6" stroke="#3f70c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="70" y="222" width="46" height="5" rx="2.5" fill="#99b6e5"/>
+    <rect x="70" y="233" width="30" height="4" rx="2" fill="#c2d6f5"/>
+  </g>
+  <path d="M530 144v12m-6-6h12M69 85v10m-5-5h10" stroke="#c2dbff" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+  <circle cx="534" cy="300" r="4" fill="#9cc1ff" opacity=".65"/>
+  <circle cx="335" cy="64" r="3" fill="#c8dfff" opacity=".65"/>
+</svg>

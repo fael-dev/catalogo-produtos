@@ -33,6 +33,13 @@ export function removerProduto(id) {
   itens.value = itens.value.filter(item => item.id !== id)
 }
 
+export function atualizarProdutoNoCarrinho(produto) {
+  itens.value = itens.value.map(item => item.id === produto.id
+    ? { ...produto, quantidade: item.quantidade }
+    : item
+  )
+}
+
 export function alterarQuantidade(id, variacao) {
   if (!Number.isSafeInteger(variacao)) return
   const item = itens.value.find(produto => produto.id === id)

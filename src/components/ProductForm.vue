@@ -3,18 +3,30 @@ import { computed, ref } from 'vue'
 import { imagensPadrao } from '../catalogo'
 import { prepararImagem } from '../imagens'
 
-defineProps({ erro: { type: String, default: '' } })
-const emit = defineEmits(['cadastrar', 'cancelar'])
-const nome = ref('')
-const preco = ref('')
-const descricao = ref('')
-const imagem = ref('produto.svg')
-const foto = ref('')
-const nomeArquivo = ref('')
+const props = defineProps({
+  erro: { type: String, default: '' },
+  produto: { type: Object, default: null }
+})
+const emit = defineEmits(['salvar', 'cancelar'])
+const editando = computed(() => props.produto !== null)
+const nome = ref(props.produto?.nome || '')
+const preco = ref(props.produto?.preco ?? '')
+const descricao = ref(props.produto?.descricao || '')
+const imagem = ref(props.produto?.imagem || 'produto.svg')
+const foto = ref(props.produto?.imagemPersonalizada || '')
+const nomeArquivo = ref(foto.value ? 'Imagem atual do produto' : '')
 const aviso = ref('')
 const carregando = ref(false)
+const campoNome = ref(null)
 const base = import.meta.env.BASE_URL
 const previa = computed(() => foto.value || `${base}imagens/${imagem.value}`)
+
+function focarNome() {
+  campoNome.value?.focus({ preventScroll: true })
+  campoNome.value?.scrollIntoView({ block: 'center' })
+}
+
+defineExpose({ focarNome })
 
 function escolherPadrao(arquivo) {
   imagem.value = arquivo
@@ -39,7 +51,7 @@ async function escolherFoto(evento) {
   }
 }
 
-function cadastrar() {
+function salvar() {
   aviso.value = ''
   if (!nome.value.trim()) {
     aviso.value = 'Informe o nome do produto.'
@@ -50,8 +62,8 @@ function cadastrar() {
     aviso.value = 'Informe um preço maior que zero.'
     return
   }
-  emit('cadastrar', {
-    id: `produto-${crypto.randomUUID()}`,
+  emit('salvar', {
+    id: props.produto?.id ?? `produto-${crypto.randomUUID()}`,
     nome: nome.value.trim(),
     preco: Math.round(valor * 100) / 100,
     descricao: descricao.value.trim(),
@@ -63,12 +75,12 @@ function cadastrar() {
 
 <template>
   <section class="cadastro" aria-labelledby="titulo-cadastro">
-    <h2 id="titulo-cadastro">Cadastrar produto</h2>
-    <p class="ajuda">Preencha os dados e escolha como o produto vai aparecer no catálogo.</p>
-    <form class="formulario" @submit.prevent="cadastrar">
+    <h2 id="titulo-cadastro">{{ editando ? 'Editar produto' : 'Cadastrar produto' }}</h2>
+    <p class="ajuda">{{ editando ? 'Atualize os dados e a imagem do produto. As mudanças serão aplicadas ao salvar.' : 'Preencha os dados e escolha como o produto vai aparecer no catálogo.' }}</p>
+    <form class="formulario" @submit.prevent="salvar">
       <div class="dados">
         <label for="produto-nome">Nome do produto</label>
-        <input id="produto-nome" v-model="nome" required maxlength="120" placeholder="Ex.: Caixa de som Bluetooth" />
+        <input id="produto-nome" ref="campoNome" v-model="nome" required maxlength="120" placeholder="Ex.: Caixa de som Bluetooth" />
         <label for="produto-preco">Preço (R$)</label>
         <input id="produto-preco" v-model="preco" required type="number" min="0.01" max="999999999.99" step="0.01" placeholder="0,00" />
         <label for="produto-descricao">Descrição <span class="opcional">(opcional)</span></label>
@@ -94,7 +106,7 @@ function cadastrar() {
       </div>
       <p v-if="aviso || erro" class="erro" role="alert">{{ aviso || erro }}</p>
       <div class="acoes">
-        <button type="submit" :disabled="carregando">{{ carregando ? 'Preparando imagem...' : 'Salvar produto' }}</button>
+        <button type="submit" :disabled="carregando">{{ carregando ? 'Preparando imagem...' : editando ? 'Salvar alterações' : 'Salvar produto' }}</button>
         <button type="button" class="secundario" :disabled="carregando" @click="emit('cancelar')">Cancelar</button>
       </div>
     </form>

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { prepararImagem } from '../imagens'
 
 const props = defineProps({
@@ -9,7 +9,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['adicionar'])
+const emit = defineEmits(['adicionar', 'editar'])
 const base = import.meta.env.BASE_URL
 const chave = `catalogo-imagem-${props.produto.id}`
 const idSeletor = `imagem-produto-${props.produto.id}`
@@ -18,10 +18,21 @@ const aviso = ref('')
 const carregando = ref(false)
 const seletor = ref(null)
 
-try {
-  imagemPersonalizada.value = localStorage.getItem(chave) || ''
-} catch {
-  aviso.value = 'Não foi possível acessar as imagens salvas neste navegador.'
+function carregarImagemSalva() {
+  try {
+    imagemPersonalizada.value = localStorage.getItem(chave) || ''
+  } catch {
+    aviso.value = 'Não foi possível acessar as imagens salvas neste navegador.'
+  }
+}
+
+watch(() => props.produto, carregarImagemSalva, { immediate: true })
+
+function editar() {
+  emit('editar', {
+    ...props.produto,
+    imagemPersonalizada: imagemPersonalizada.value || props.produto.imagemPersonalizada || ''
+  })
 }
 
 const imagemAtual = computed(() =>
@@ -78,6 +89,12 @@ function restaurarImagem() {
       <p v-if="produto.descricao" class="descricao">{{ produto.descricao }}</p>
       <p class="preco">{{ formatarPreco(produto.preco) }}</p>
       <button type="button" @click="emit('adicionar')">Adicionar ao Carrinho</button>
+      <button class="editar" type="button" :disabled="carregando" :aria-label="`Editar ${produto.nome}`" @click="editar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15z" />
+        </svg>
+        Editar produto
+      </button>
       <label :for="idSeletor" hidden>Imagem de {{ produto.nome }}</label>
       <input
         :id="idSeletor"
@@ -155,6 +172,10 @@ button {
 button:hover {
   background: #194495;
 }
+
+button.editar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 9px; background: #edf3ff; color: #2456b8; border: 1px solid #d8e5fc; }
+button.editar:hover { background: #dfeaff; }
+.editar svg { width: 17px; height: 17px; }
 
 button.trocar {
   margin-top: 9px;

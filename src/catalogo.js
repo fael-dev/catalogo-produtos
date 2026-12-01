@@ -20,7 +20,10 @@ export const produtosIniciais = [
 ]
 
 export function validarProduto(produto) {
-  return produto && typeof produto.id === 'string' && produto.id.startsWith('produto-') &&
+  return produto && (
+    (typeof produto.id === 'string' && produto.id.startsWith('produto-')) ||
+    produtosIniciais.some(inicial => inicial.id === produto.id)
+  ) &&
     typeof produto.nome === 'string' && produto.nome.trim().length > 0 && produto.nome.length <= 120 &&
     typeof produto.descricao === 'string' && produto.descricao.length <= 1000 &&
     Number.isFinite(produto.preco) && produto.preco > 0 &&
@@ -29,18 +32,54 @@ export function validarProduto(produto) {
       (typeof produto.imagemPersonalizada === 'string' && produto.imagemPersonalizada.startsWith('data:image/jpeg;base64,')))
 }
 
+function validarListaProdutos(produtos) {
+  return Array.isArray(produtos) && produtos.every(validarProduto) &&
+    new Set(produtos.map(produto => produto.id)).size === produtos.length
+}
+
+export function montarCatalogo(produtosSalvos) {
+  const personalizados = produtosSalvos.filter(produto => typeof produto.id === 'string')
+  const originais = produtosIniciais.map(inicial =>
+    produtosSalvos.find(produto => produto.id === inicial.id) || inicial
+  )
+  return [...personalizados, ...originais].map(produto => ({ ...produto }))
+}
+
 export function carregarProdutos(armazenamento) {
   const dados = armazenamento.getItem(CHAVE_PRODUTOS)
   if (dados === null) return []
   const produtos = JSON.parse(dados)
-  if (!Array.isArray(produtos) || !produtos.every(validarProduto) ||
-    new Set(produtos.map(produto => produto.id)).size !== produtos.length) {
+  if (!validarListaProdutos(produtos)) {
     throw new Error('Cadastro salvo inválido.')
   }
   return produtos
 }
 
 export function salvarProdutos(produtos, armazenamento) {
-  if (!produtos.every(validarProduto)) throw new Error('Confira os dados do produto.')
+  if (!validarListaProdutos(produtos)) throw new Error('Confira os dados do produto.')
   armazenamento.setItem(CHAVE_PRODUTOS, JSON.stringify(produtos))
+}
+
+export function atualizarProduto(produto, armazenamento) {
+  if (!validarProduto(produto)) throw new Error('Confira os dados do produto.')
+  const salvos = carregarProdutos(armazenamento)
+  const existe = salvos.some(atual => atual.id === produto.id)
+  if (!existe && !produtosIniciais.some(inicial => inicial.id === produto.id)) {
+    throw new Error('Produto não encontrado.')
+  }
+  const atualizados = existe
+    ? salvos.map(atual => atual.id === produto.id ? { ...produto } : atual)
+    : [{ ...produto }, ...salvos]
+
+  const dadosAnteriores = armazenamento.getItem(CHAVE_PRODUTOS)
+  salvarProdutos(atualizados, armazenamento)
+  try {
+    // A imagem do formulário passa a ser a imagem original deste produto.
+    armazenamento.removeItem(`catalogo-imagem-${produto.id}`)
+  } catch (error) {
+    if (dadosAnteriores === null) armazenamento.removeItem(CHAVE_PRODUTOS)
+    else armazenamento.setItem(CHAVE_PRODUTOS, dadosAnteriores)
+    throw error
+  }
+  return atualizados
 }
