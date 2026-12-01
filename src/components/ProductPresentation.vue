@@ -1,0 +1,154 @@
+<script setup>
+import { computed, ref, watch } from "vue";
+import { money, available } from "../data/catalog-model";
+import { useInterest } from "../services/interest";
+import AppIcon from "./AppIcon.vue";
+const props = defineProps({
+  product: { type: Object, required: true },
+  category: String,
+  preview: Boolean,
+});
+const interest = useInterest(),
+  selected = ref(0),
+  choices = ref({}),
+  quantity = ref(1),
+  message = ref(""),
+  error = ref("");
+watch(
+  () => props.product,
+  () => {
+    selected.value = 0;
+    choices.value = {};
+    quantity.value = 1;
+    message.value = "";
+    error.value = "";
+  },
+  { immediate: true },
+);
+const image = computed(
+  () => props.product.imagens[selected.value] || props.product.imagens[0],
+);
+function add() {
+  message.value = "";
+  error.value = "";
+  try {
+    interest.add(props.product, choices.value, Number(quantity.value));
+    message.value = "Adicionado à sua lista de interesse.";
+  } catch (e) {
+    error.value = e.message;
+  }
+}
+</script>
+<template>
+  <div class="product-detail">
+    <section class="product-gallery" aria-label="Imagens do produto">
+      <div class="gallery-main">
+        <img
+          :src="
+            image?.src?.startsWith('data:')
+              ? image.src
+              : '/' + (image?.src || 'imagens/editorial-produto.svg')
+          "
+          :alt="image?.alt || product.nome"
+          width="800"
+          height="900"
+        />
+      </div>
+      <div v-if="product.imagens.length > 1" class="thumbnails">
+        <button
+          v-for="(img, i) in product.imagens"
+          :key="img.id"
+          :aria-label="'Ver imagem ' + (i + 1)"
+          :aria-pressed="selected === i"
+          @click="selected = i"
+        >
+          <img
+            :src="img.src.startsWith('data:') ? img.src : '/' + img.src"
+            :alt="img.alt"
+            width="80"
+            height="80"
+            loading="lazy"
+          />
+        </button>
+      </div>
+    </section>
+    <section class="product-information">
+      <p class="eyebrow">{{ category || "Nossa seleção" }}</p>
+      <h1>{{ product.nome || "Seu novo produto" }}</h1>
+      <p class="detail-price price">{{ money(Number(product.preco) || 0) }}</p>
+      <p class="status" :class="product.disponibilidade">
+        <span aria-hidden="true">{{ available(product) ? "●" : "×" }}</span>
+        {{
+          product.disponibilidade === "esgotado"
+            ? "Esgotado"
+            : product.disponibilidade === "sob-encomenda"
+              ? "Disponível sob encomenda"
+              : "Disponível para orçamento"
+        }}
+      </p>
+      <p class="product-description">
+        {{ product.descricao || "A descrição será exibida aqui na prévia." }}
+      </p>
+      <form @submit.prevent="add">
+        <fieldset
+          v-for="variation in product.variacoes"
+          :key="variation.nome"
+          class="variation-options"
+        >
+          <legend>{{ variation.nome }}</legend>
+          <label v-for="option in variation.opcoes" :key="option" class="option"
+            ><input
+              v-model="choices[variation.nome]"
+              type="radio"
+              :name="variation.nome"
+              :value="option"
+              required
+            /><span>{{ option }}</span></label
+          >
+        </fieldset>
+        <div class="buy-row">
+          <label class="field quantity"
+            >Quantidade<input
+              v-model="quantity"
+              type="number"
+              min="1"
+              max="99"
+              step="1"
+              required
+              :disabled="preview || !available(product)" /></label
+          ><button
+            class="btn primary"
+            :disabled="preview || !available(product)"
+          >
+            <AppIcon nome="mais" />{{
+              preview
+                ? "Prévia do produto"
+                : available(product)
+                  ? "Adicionar à lista"
+                  : "Produto esgotado"
+            }}
+          </button>
+        </div>
+      </form>
+      <p v-if="error" class="form-error" role="alert">{{ error }}</p>
+      <output v-if="message" class="success-message"
+        >{{ message }}
+        <RouterLink to="/interesses">Ver minha lista →</RouterLink></output
+      >
+      <p class="fine-print">
+        {{
+          preview
+            ? "Esta é uma prévia. Salve as alterações para atualizar a vitrine."
+            : "Monte sua seleção e gere um orçamento no navegador. A disponibilidade e o valor final precisam ser confirmados."
+        }}
+      </p>
+      <div class="detail-note">
+        <span class="mono">01 / ESCOLHER COM CALMA</span>
+        <p>
+          Os detalhes fazem parte da escolha.<br />Encontre o que combina com a
+          sua rotina.
+        </p>
+      </div>
+    </section>
+  </div>
+</template>

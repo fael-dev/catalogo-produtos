@@ -1,105 +1,121 @@
 # Catálogo de Produtos
 
-Atividade prática de 13/11/2026 — Vue.js e Vite.
+Catálogo em Vue 3 com Vite e Vue Router 4. A vitrine e a gestão compartilham uma identidade editorial: papel claro, grafite, terracota, títulos Georgia e códigos em IBM Plex Mono. Somente o front-end foi alterado.
 
-## Como executar
+## Executar no Windows
 
-1. Instale o Node.js (preferencialmente versão 22 LTS ou superior compatível).
-2. Abra a pasta catalogo-produtos no VS Code.
-3. Abra o terminal na pasta que contém o package.json.
-4. Execute `npm install` e depois `npm run dev`. No PowerShell do Windows, use `npm.cmd install` e depois `npm.cmd run dev`.
-5. Abra o endereço exibido pelo Vite (normalmente http://localhost:5173/).
-
-### PowerShell: erro ao carregar npm.ps1
-
-Se aparecer a mensagem de que a execução de scripts foi desabilitada, execute na pasta do projeto:
+Abra o PowerShell **na pasta do projeto** e execute:
 
 ```powershell
-node --version
-npm.cmd --version
 npm.cmd install
 npm.cmd run dev
 ```
 
-O `npm.cmd` executa o npm sem usar o script `npm.ps1`, portanto não é necessário alterar a política de execução do PowerShell. Mantenha o terminal aberto enquanto usa o projeto e pressione `Ctrl+C` para encerrar o servidor.
+O Vite abre automaticamente a tela `/login` no navegador. O endereço inicial `/` também redireciona para o login. Use `npm.cmd` para evitar o bloqueio de `npm.ps1`, sem mudar a política do PowerShell. Node instalado pode ser conferido com `node --version`.
 
-## Como conferir
+```powershell
+npm.cmd test
+npm.cmd run build
+npm.cmd run preview
+```
 
-- Ao abrir, a rota `/` redireciona para `/login`.
-- Entre com `admin@teste.com` e senha `123456`. Uma senha incorreta deve mostrar um erro.
-- Após entrar, confira a rota `/catalogo`, a barra de opções no topo, o carrinho com 0 e os produtos. Abra **Opções da conta** para ver o nome do Administrador.
-- Digite `mouse` na busca: os dois mouses devem aparecer.
-- Clique duas vezes em Adicionar ao Carrinho: o contador deve aumentar para 2.
-- Clique no link **Carrinho**: o produto deve aparecer com quantidade 2. Teste aumentar, diminuir e remover.
-- Volte ao catálogo: o contador deve refletir as mudanças feitas no carrinho.
-- Clique em **Editar produto**, altere os dados e salve. Atualize a página e confira que a edição permanece sem duplicar o produto.
-- Busque por um nome inexistente: deve aparecer uma mensagem de lista vazia.
-- Limpe a busca: todos os produtos devem voltar, mantendo o contador.
-- Abra **Opções da conta**, no canto superior direito, clique em **Sair** e tente acessar `/catalogo` diretamente: a aplicação deve voltar para `/login`.
-- Entre novamente: os produtos e as imagens salvos continuam disponíveis.
+## Login obrigatório
 
-## Login da Prática II
+Todas as páginas exigem sessão, inclusive a home, a vitrine, os detalhes e a lista de interesse. A única rota sem sessão é `/login`. Ao acessar um link diretamente, o sistema guarda o destino e retorna a ele após o login.
 
-O login é uma simulação local com as credenciais da atividade. A chave `usuarioLogado` guarda somente nome e e-mail no `localStorage`; a senha não é persistida. A sessão permanece após atualizar a página, até clicar em **Sair**. Os produtos e as imagens usam chaves separadas e são preservados ao sair.
+- Administrador: **admin@teste.com** — gerencia produtos e categorias; entra no painel `/admin`.
+- Cliente: **cliente@teste.com** — navega na vitrine e monta o orçamento; entra na home `/inicio`.
+- Senha: **123456**
+- Clique em **Sair**, na vitrine ou na gestão, para encerrar a sessão.
+- Informe somente e-mail e senha no formulário. O perfil é identificado automaticamente pelas credenciais. Os dados das duas contas aparecem em **Acesso de demonstração**.
+- O login é simulado no navegador. A sessão fica somente em memória: atualizar ou reabrir a aplicação exige novo login. Os cadastros, imagens e a lista de interesse são preservados.
+- O cliente não vê a opção Admin e é redirecionado à vitrine se tentar abrir uma rota administrativa. O perfil é determinado exclusivamente pela conta autenticada.
+- A proteção de rotas demonstra o fluxo do front-end. Na integração real, o servidor deve autenticar e autorizar todas as operações.
 
-O `router.beforeEach` confere a sessão antes de abrir `/catalogo` e `/carrinho`. Esse controle demonstra a navegação no navegador; autenticação real e proteção de dados exigem validação em um servidor.
+## Páginas e recursos
 
-Para conferir os testes, execute `npm.cmd test`. Para compilar, execute `npm.cmd run build`.
+| Rota                         | Conteúdo                                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------------------- |
+| `/`                          | Entrada: redireciona sempre para o login                                                     |
+| `/inicio`                    | Home editorial, seleção de destaques e categorias                                            |
+| `/catalogo`                  | Busca, categoria, preço, disponibilidade, cor, tamanho, ordenação e gaveta móvel de filtros  |
+| `/produtos/:id`              | Galeria, opções do produto, descrição, preço e inclusão na lista                             |
+| `/interesses`                | Quantidades, totais, revisão e geração de orçamento para baixar em TXT                       |
+| `/admin`                     | Totais reais do catálogo e últimos produtos editados                                         |
+| `/admin/produtos`            | Tabela com busca, filtros, ordenação, edição, duplicação, publicação, exclusão e restauração |
+| `/admin/produtos/novo`       | Cadastro de produto                                                                          |
+| `/admin/produtos/:id/editar` | Edição e prévia antes de salvar                                                              |
+| `/admin/categorias`          | Criar, renomear e reordenar categorias                                                       |
 
-## Arquivos
+As rotas antigas `/carrinho`, `/visao-geral` e `/admin/login` redirecionam para as páginas correspondentes.
 
-- `src/main.js`: inicia o Vue, registra o router e carrega o CSS global.
-- `src/style.css`: estilos globais conforme a referência da atividade.
-- `src/App.vue`: exibe a barra nas telas que exigem login e o `<router-view />` com a tela da rota atual.
-- `src/components/AppHeader.vue`: barra compartilhada com cadastro de produto, lista de produtos, contador do carrinho e menu da conta com saída.
-- `src/router/index.js`: define `/login`, `/catalogo`, `/carrinho`, o redirecionamento inicial e a verificação de sessão.
-- `src/views/LoginView.vue`: formulário de login com validação e opção de mostrar a senha.
-- `src/views/CatalogoView.vue`: catálogo, cadastro de produtos, filtro, contador, nome do usuário e botão de saída.
-- `src/catalogo.js`: dados iniciais, validação, leitura e salvamento dos produtos, incluindo alterações nos produtos originais.
-- `src/views/CarrinhoView.vue`: produtos selecionados, imagens, quantidades, subtotais, remoção e valor total.
-- `src/carrinho.js`: estado reativo compartilhado entre catálogo e carrinho, com operações sobre os itens e cálculos em centavos.
-- `src/auth.js`: funções compartilhadas para iniciar, consultar e encerrar a sessão de demonstração.
-- `src/components/ProductCard.vue`: componente filho, recebe produto por prop e emite evento ao clicar no botão.
-- `public/imagens`: ilustrações locais dos produtos, sem depender de serviços externos.
+### Produto, imagens e publicação
 
-O PDF não traz o código dos dois componentes Vue. Eles foram implementados para cumprir os comportamentos descritos na atividade. Os produtos e preços são fictícios. O Vite 6 foi escolhido para manter compatibilidade com Node.js 18+, embora seja recomendado utilizar uma versão LTS mais recente do Node.js. Não é necessário recriar o projeto com npm create vite, pois a estrutura já está pronta.
+O formulário organiza identidade, imagens, variações e publicação. Cada produto pode ter até seis fotos JPG, PNG ou WebP, com até 20 MB por arquivo. O processamento local reduz a maior dimensão para 700 px e converte em JPEG. Use as setas para reordenar: a primeira foto é a principal. Também há ilustração padrão, texto alternativo editável e remoção de fotos.
 
-## Escolher suas próprias imagens
+Cada produto aceita até quatro atributos, como Cor e Tamanho, com opções separadas por vírgula. Publicar exige nome, categoria, preço, descrição e pelo menos uma imagem. Um rascunho pode ser salvo antes das fotos e da descrição. Produtos esgotados continuam visíveis, com rótulo, mas não podem ser adicionados à lista. Sob encomenda é uma disponibilidade distinta.
 
-- Clique em **Escolher minha imagem** no card do produto desejado.
-- Selecione um arquivo JPG, PNG ou WebP de até 20 MB.
-- A foto é redimensionada e salva no armazenamento local do navegador. Ela continua aparecendo depois de atualizar a página, desde que você use o mesmo navegador, perfil e endereço.
-- Clique em **Restaurar imagem original** para voltar à ilustração padrão.
-- As fotos não são enviadas à internet e não alteram os arquivos do projeto. Se quiser compartilhar o catálogo com suas fotos como padrão, copie as imagens para `public/imagens` e altere o nome do arquivo no campo `imagem` do produto correspondente em `src/catalogo.js`.
+Os cinco primeiros produtos publicados marcados como destaque compõem a seleção da home. Duplicações começam em rascunho. Excluir pede confirmação e mantém o produto em **Excluídos**, de onde pode voltar como rascunho. Sair de uma edição com mudanças não salvas pede confirmação; atualizar/fechar a aba usa o aviso do navegador.
 
-## Cadastrar novos produtos
+### Orçamento no navegador
 
-1. Clique em **Cadastrar produto** na barra superior. Essa opção também funciona a partir do carrinho.
-2. Preencha o nome e o preço (maior que zero). Adicione uma descrição de até 1.000 caracteres, se desejar.
-3. A imagem genérica vem selecionada. Você também pode escolher uma das ilustrações do catálogo ou enviar uma foto JPG, PNG ou WebP de até 20 MB. Confira a prévia antes de salvar.
-4. Clique em **Salvar produto**. O produto aparece no início da lista, com nome, preço, descrição e imagem.
+Escolha as variações, adicione à lista, revise as quantidades e clique em **Gerar solicitação de orçamento**. Um resumo aparece na tela e pode ser baixado em `.txt`, com identificador, data, opções escolhidas, valores unitários, subtotais e total estimado. **Nada é enviado a terceiros e nenhuma compra é efetuada.** Preços, disponibilidade, condições e prazos precisam ser confirmados posteriormente.
 
-Os cadastros e as fotos são salvos somente no navegador, no mesmo perfil e endereço; eles continuam disponíveis após atualizar a página. Não são compartilhados entre computadores ou navegadores. Limpar os dados do site remove os cadastros. Se o armazenamento estiver cheio ou bloqueado, o formulário mostra um erro e mantém os dados preenchidos para você tentar novamente.
+Ao gerar o resumo, o sistema confere os produtos novamente. Um item oculto, excluído, esgotado ou com opções alteradas precisa ser retirado ou selecionado novamente. Cada combinação de variações é uma linha independente.
 
-A busca considera o nome e a descrição. Os novos produtos também podem ser adicionados ao carrinho e ter sua imagem trocada no card.
+### Teclado e acessibilidade
 
-## Editar produtos
+- `/`: focar a busca, quando disponível e fora de campos de edição.
+- `Alt + N`: novo produto na gestão.
+- `Ctrl + S` / `Cmd + S`: salvar dentro do formulário de produto ou categoria.
+- `Esc`: fechar prévia, gaveta de filtros ou cancelar confirmação.
+- Navegação por teclado, foco visível, link para pular ao conteúdo, rótulos de status além da cor, imagens com proporções reservadas e suporte a movimento reduzido.
 
-1. Clique em **Editar produto** no card desejado. Essa opção está disponível nos produtos originais e nos cadastrados.
-2. O formulário abre com nome, preço, descrição e a imagem atual preenchidos.
-3. Altere os dados e, se desejar, selecione outra ilustração ou uma foto do computador.
-4. Clique em **Salvar alterações** para atualizar o mesmo produto, mantendo seu identificador. **Cancelar** descarta as mudanças do formulário.
+## Estrutura
 
-As alterações são salvas no mesmo navegador, perfil e endereço, inclusive após atualizar a página. Produtos originais recebem uma versão personalizada no armazenamento do navegador e aparecem uma única vez no catálogo. A foto escolhida no editor passa a ser a imagem original salva do produto; alterações posteriores feitas em **Escolher minha imagem** continuam podendo ser restauradas.
+```text
+src/
+  App.vue                       # estrutura, feedback e atalhos globais
+  style.css                     # tokens e estilos responsivos compartilhados
+  router/index.js               # rotas e verificação global de sessão
+  views/
+    storefront/                 # home, listagem, produto e lista de interesse
+    admin/                      # login, painel, produtos, editor e categorias
+  components/
+    SiteHeader.vue              # navegação e saída da sessão
+    BrandMark.vue               # assinatura visual de três traços
+    AppIcon.vue                 # ícones vetoriais compartilhados
+    ProductTile.vue             # produto na seleção e listagem
+    ProductPresentation.vue     # detalhe e prévia usam a mesma apresentação
+    ConfirmDialog.vue           # confirmação acessível com foco preservado
+  composables/
+    useCatalog.js               # estado reativo, carregamento e feedback
+    useUnsaved.js               # guarda de alterações não salvas
+  data/catalog-model.js         # exemplos, validação e regras puras
+  services/
+    catalog.js                  # persistência e migração; substituir por API
+    auth.js                     # interface de autenticação; substituir por API/JWT
+    interest.js                 # lista e orçamento local
+    navigation.js               # política de acesso e destino após login
+public/imagens/                 # ilustrações locais e arquivos originais
+tests/                         # testes de regressão, migração e acesso
+```
 
-Se o produto já estiver no carrinho, nome, preço, descrição e imagem são atualizados junto com os subtotais e o total, preservando a quantidade. Em caso de erro de armazenamento, o editor mantém os dados preenchidos e informa a falha.
+Os componentes e módulos antigos das atividades anteriores foram preservados para compatibilidade e para a migração. As novas rotas usam apenas `views/storefront`, `views/admin` e os componentes compartilhados acima. `catalogo.js`, `auth.js` e `imagens.js` ainda atendem à migração, à sessão de demonstração e à otimização de fotos.
 
-## Carrinho
+## Persistência e futura API
 
-- **Adicionar ao Carrinho** inclui o produto selecionado. Adicionar o mesmo produto novamente aumenta sua quantidade.
-- O link **Carrinho** no catálogo abre `/carrinho`, que exige login.
-- Os botões **+** e **−** alteram a quantidade. O botão de diminuir fica desabilitado em 1; use **Remover** para retirar o produto.
-- Os subtotais e o total dos produtos são calculados em centavos e exibidos em reais.
-- As imagens escolhidas para os produtos também aparecem no carrinho.
-- Os itens são mantidos ao navegar entre catálogo e carrinho. Nesta primeira versão, atualizar a página (F5) esvazia o carrinho.
-- **Sair** encerra a sessão e limpa o carrinho. Os produtos cadastrados e suas imagens continuam salvos.
+Os dados ficam **neste navegador e nesta origem** (protocolo, host e porta). Abrir outro host/porta ou outro computador não compartilha os cadastros. As chaves principais são `catalogo-editorial-v1` e `catalogo-interesses-v1`. A sessão atual fica somente em memória; a antiga chave `usuarioLogado` não é usada para entrar automaticamente. O navegador tem limite de armazenamento; fotos são otimizadas e falhas de gravação mantêm o catálogo anterior.
+
+Na primeira leitura, o repositório importa os cadastros e as fotos da versão anterior (`catalogo-produtos-cadastrados-v1` e `catalogo-imagem-*`), sem apagar as chaves antigas. Dados inválidos não são descartados silenciosamente. Os exemplos e preços são fictícios.
+
+Para conectar o backend, substitua os métodos assíncronos de `services/catalog.js` e `services/auth.js` por requisições. As telas não acessam diretamente o armazenamento. A API deverá fornecer autorização, persistência compartilhada e armazenamento de imagens. O serviço de interesse reúne a operação de gerar o orçamento, que poderá ser trocada por um endpoint.
+
+As fontes DM Sans e IBM Plex Mono são carregadas pelo Google Fonts. Se a rede estiver indisponível, o sistema usa as alternativas locais Segoe UI e Consolas; Georgia continua disponível localmente. As imagens não dependem de serviços externos.
+
+Para hospedagem, sirva a pasta `dist` após o build e configure o servidor para retornar `index.html` nas rotas do Vue Router. O projeto usa caminhos a partir da raiz do domínio.
+
+## Duas direções visuais alternativas
+
+1. **Galeria técnica:** branco mineral, preto e verde sinal, títulos condensados e imagens com fundos neutros. Mais precisão e densidade para uma seleção predominantemente tecnológica.
+2. **Mercado de ateliê:** papel quente, vinho e oliva, títulos serifados mais gestuais e enquadramentos orgânicos. Mais proximidade para produtos artesanais e de casa, mantendo a mesma estrutura de gestão.
