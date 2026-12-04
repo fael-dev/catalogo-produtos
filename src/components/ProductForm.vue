@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { imagensPadrao } from '../catalogo'
-import { prepararImagem } from '../imagens'
+import { prepararImagem } from '../Imagem/imagensimagens.js'
 
 const props = defineProps({
   erro: { type: String, default: '' },

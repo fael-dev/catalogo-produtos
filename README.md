@@ -101,7 +101,7 @@ public/imagens/                 # ilustrações locais e arquivos originais
 tests/                         # testes de regressão, migração e acesso
 ```
 
-Os componentes e módulos antigos das atividades anteriores foram preservados para compatibilidade e para a migração. As novas rotas usam apenas `views/storefront`, `views/admin` e os componentes compartilhados acima. `catalogo.js`, `auth.js` e `imagens.js` ainda atendem à migração, à sessão de demonstração e à otimização de fotos.
+Os componentes e módulos antigos das atividades anteriores foram preservados para compatibilidade e para a migração. As novas rotas usam apenas `views/storefront`, `views/admin` e os componentes compartilhados acima. `catalogo.js`, `auth.js` e `Imagem/imagens.js` ainda atendem à migração, à sessão de demonstração e à otimização de fotos.
 
 ## Persistência e futura API
 

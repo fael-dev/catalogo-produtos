@@ -1,5 +1,5 @@
 import { ref, readonly, computed } from "vue";
-import { uid, validateInterest, clone } from "../data/catalog-model";
+import { uid, validateInterest, clone } from "../data/catalog-model.js";
 const KEY = "catalogo-interesses-v1";
 const items = ref([]),
   storageError = ref("");
@@ -69,7 +69,11 @@ export function useInterest() {
     quantity(key, quantity) {
       if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99)
         throw new Error("Use uma quantidade entre 1 e 99.");
-      save(items.value.map((i) => (i.key === key ? { ...i, quantidade } : i)));
+      save(
+        items.value.map((i) =>
+          i.key === key ? { ...i, quantidade: quantity } : i,
+        ),
+      );
     },
     remove: (key) => save(items.value.filter((i) => i.key !== key)),
     quote(products) {

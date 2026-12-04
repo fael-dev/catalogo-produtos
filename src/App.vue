@@ -9,9 +9,9 @@ const route = useRoute(),
   router = useRouter(),
   catalog = useCatalog();
 let timer;
-watch(catalog.notice, (value) => {
+watch(catalog.noticeKey, () => {
   clearTimeout(timer);
-  if (value) timer = setTimeout(catalog.clearNotice, 7000);
+  if (catalog.notice.value) timer = setTimeout(catalog.clearNotice, 7000);
 });
 watch(
   () => route.fullPath,
@@ -105,8 +105,17 @@ onBeforeUnmount(() => {
     <span class="mono">FEITO DE DETALHES.</span>
   </footer>
   <Transition name="feedback"
-    ><output v-if="catalog.notice.value" class="toast"
+    ><output
+      v-if="catalog.notice.value"
+      :key="catalog.noticeKey.value"
+      class="toast"
       ><AppIcon nome="check" /><span>{{ catalog.notice.value }}</span
+      ><RouterLink
+        v-if="catalog.noticeLink.value"
+        :to="catalog.noticeLink.value.to"
+        class="toast-link"
+        @click="catalog.clearNotice"
+        >{{ catalog.noticeLink.value.label }}</RouterLink
       ><button
         class="icon-button"
         aria-label="Fechar mensagem"

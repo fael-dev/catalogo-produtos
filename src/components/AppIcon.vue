@@ -6,6 +6,7 @@ const desenhos = {
   lista: "M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1",
   fluxo: "M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4",
   mais: "M12 5v14M5 12h14",
+  menos: "M5 12h14",
   busca: "M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
   seta: "M5 12h14m-5-5 5 5-5 5",
   voltar: "M19 12H5m5-5-5 5 5 5",

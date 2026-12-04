@@ -2,6 +2,7 @@
 import { computed, ref, watch } from "vue";
 import { money, available } from "../data/catalog-model";
 import { useInterest } from "../services/interest";
+import { useCatalog } from "../composables/useCatalog";
 import AppIcon from "./AppIcon.vue";
 const props = defineProps({
   product: { type: Object, required: true },
@@ -9,10 +10,10 @@ const props = defineProps({
   preview: Boolean,
 });
 const interest = useInterest(),
+  catalog = useCatalog(),
   selected = ref(0),
   choices = ref({}),
   quantity = ref(1),
-  message = ref(""),
   error = ref("");
 watch(
   () => props.product,
@@ -20,7 +21,6 @@ watch(
     selected.value = 0;
     choices.value = {};
     quantity.value = 1;
-    message.value = "";
     error.value = "";
   },
   { immediate: true },
@@ -29,11 +29,17 @@ const image = computed(
   () => props.product.imagens[selected.value] || props.product.imagens[0],
 );
 function add() {
-  message.value = "";
   error.value = "";
   try {
-    interest.add(props.product, choices.value, Number(quantity.value));
-    message.value = "Adicionado à sua lista de interesse.";
+    const amount = Number(quantity.value);
+    interest.add(props.product, choices.value, amount);
+    catalog.notify(
+      (amount > 1 ? amount + " × " : "") +
+        props.product.nome +
+        (amount > 1 ? " adicionados" : " adicionado") +
+        " à sua lista.",
+      { to: "/interesses", label: "Ver lista" },
+    );
   } catch (e) {
     error.value = e.message;
   }
@@ -131,10 +137,6 @@ function add() {
         </div>
       </form>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
-      <output v-if="message" class="success-message"
-        >{{ message }}
-        <RouterLink to="/interesses">Ver minha lista →</RouterLink></output
-      >
       <p class="fine-print">
         {{
           preview

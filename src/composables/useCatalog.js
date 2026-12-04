@@ -4,7 +4,15 @@ import { published } from "../data/catalog-model";
 const data = ref({ versao: 1, categorias: [], produtos: [] }),
   loading = ref(true),
   error = ref(""),
-  notice = ref("");
+  notice = ref(""),
+  noticeLink = ref(null),
+  noticeKey = ref(0);
+// Aviso flutuante: a chave muda a cada aviso para reiniciar o tempo e a animação, mesmo com o texto repetido.
+function notify(message, link = null) {
+  notice.value = message;
+  noticeLink.value = link;
+  noticeKey.value++;
+}
 let pending;
 async function load() {
   loading.value = true;
@@ -31,7 +39,7 @@ async function commit(task, message) {
     throw error;
   }
   data.value = result;
-  notice.value = message;
+  notify(message);
   return result;
 }
 export function useCatalog() {
@@ -41,8 +49,12 @@ export function useCatalog() {
     loading: readonly(loading),
     error: readonly(error),
     notice: readonly(notice),
+    noticeLink: readonly(noticeLink),
+    noticeKey: readonly(noticeKey),
+    notify,
     clearNotice: () => {
       notice.value = "";
+      noticeLink.value = null;
     },
     reload: load,
     products: computed(() => data.value.produtos),

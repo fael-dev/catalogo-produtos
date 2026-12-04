@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { prepararImagem } from '../imagens'
+import { prepararImagem } from '../Imagem/imagensimagens.js'
 
 const props = defineProps({
   produto: {

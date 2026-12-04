@@ -4,7 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import { useCatalog } from "../../composables/useCatalog";
 import { useUnsaved } from "../../composables/useUnsaved";
 import { clone, uid, validateProduct } from "../../data/catalog-model";
-import { prepararImagem } from "../../imagens";
+import { prepararImagem } from "../../Imagem/imagens.js";
 import AppIcon from "../../components/AppIcon.vue";
 import ConfirmDialog from "../../components/ConfirmDialog.vue";
 import ProductPresentation from "../../components/ProductPresentation.vue";

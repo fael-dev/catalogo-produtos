@@ -4,7 +4,7 @@ import {
   CHAVE_PRODUTOS, carregarProdutos, salvarProdutos, atualizarProduto,
   montarCatalogo, produtosIniciais
 } from '../src/catalogo.js'
-import { prepararImagem } from '../src/imagens.js'
+import { prepararImagem } from '../src/Imagem/imagens.js'
 
 function memoria() {
   const dados = new Map()

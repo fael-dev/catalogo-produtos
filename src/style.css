@@ -1114,13 +1114,55 @@ kbd {
   gap: 8px;
   align-items: center;
 }
-.item-actions input {
-  width: 60px;
-  min-height: 35px;
-  padding: 6px 8px;
-}
 .item-actions button {
   font-size: 0.7rem;
+}
+.qty-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+}
+.qty-stepper button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.qty-stepper button:hover:not(:disabled) {
+  background: var(--wash);
+}
+.qty-stepper button:disabled {
+  color: #b8baae;
+  cursor: default;
+}
+.qty-stepper .icone {
+  width: 15px;
+  height: 15px;
+}
+.qty-stepper input {
+  width: 44px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-inline: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.qty-stepper input::-webkit-outer-spin-button,
+.qty-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 .quote-summary {
   background: #eeeee4;
@@ -1720,6 +1762,15 @@ kbd {
 }
 .toast .icon-button {
   color: white;
+}
+.toast-link {
+  color: #fffdf8;
+  font-weight: 600;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+.toast-link:hover {
+  color: #d9e0c8;
 }
 .toast .icon-button:hover {
   background: #ffffff22;

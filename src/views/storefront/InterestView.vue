@@ -38,6 +38,15 @@ function run(fn) {
     error.value = e.message;
   }
 }
+function changeBy(item, step) {
+  run(() => interest.quantity(item.key, item.quantidade + step));
+}
+function setQuantity(item, event) {
+  const value = Number(event.target.value);
+  run(() => interest.quantity(item.key, value));
+  // Valor inválido: o campo volta para a quantidade salva.
+  if (error.value) event.target.value = item.quantidade;
+}
 async function generate() {
   run(() => {
     receipt.value = interest.quote(catalog.products.value);
@@ -129,20 +138,37 @@ function download() {
               {{ item.problem }} Remova este item para continuar.
             </p>
             <div class="item-actions">
-              <label
-                >Qtd.<input
+              <div
+                class="qty-stepper"
+                role="group"
+                :aria-label="'Quantidade de ' + (item.product?.nome || 'produto')"
+              >
+                <button
+                  type="button"
+                  :disabled="item.quantidade <= 1"
+                  :aria-label="'Diminuir quantidade de ' + item.product?.nome"
+                  @click="changeBy(item, -1)"
+                >
+                  <AppIcon nome="menos" /></button
+                ><input
                   type="number"
+                  inputmode="numeric"
                   :value="item.quantidade"
                   min="1"
                   max="99"
                   :aria-label="'Quantidade de ' + item.product?.nome"
-                  @change="
-                    (event) =>
-                      run(() =>
-                        interest.quantity(item.key, Number(event.target.value)),
-                      )
-                  " /></label
-              ><button
+                  @change="(event) => setQuantity(item, event)"
+                /><button
+                  type="button"
+                  :disabled="item.quantidade >= 99"
+                  :aria-label="'Aumentar quantidade de ' + item.product?.nome"
+                  @click="changeBy(item, 1)"
+                >
+                  <AppIcon nome="mais" />
+                </button>
+              </div>
+              <button
+                type="button"
                 class="text-button"
                 @click="run(() => interest.remove(item.key))"
               >
